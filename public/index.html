@@ -1,0 +1,186 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MyMediaShelf</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .layout {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 2rem 1.2rem 3rem;
+    }
+    .hero {
+      background: radial-gradient(circle at top, rgba(99,102,241,.25), rgba(15,23,42,.1));
+      border: 1px solid rgba(148,163,184,.04);
+      border-radius: 20px;
+      padding: 1.5rem 1.8rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      margin: 0 0 .3rem;
+      font-size: 2rem;
+    }
+    .hero p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      max-width: 520px;
+    }
+    .hero small {
+      background: rgba(15,23,42,.35);
+      border: 1px solid rgba(148,163,184,.1);
+      padding: .3rem .6rem;
+      border-radius: 999px;
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .quick-card {
+      background: rgba(15,23,42,.25);
+      border: 1px solid rgba(148,163,184,.03);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      transition: transform .12s ease-out, background .12s ease-out;
+    }
+    .quick-card:hover {
+      transform: translateY(-2px);
+      background: rgba(99,102,241,.12);
+    }
+    .quick-card small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: .3rem;
+      text-transform: uppercase;
+      font-size: .68rem;
+      letter-spacing: .06em;
+    }
+    .section-title {
+      margin-bottom: .5rem;
+      font-weight: 600;
+    }
+    .covers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 1rem;
+    }
+    .cover {
+      border-radius: 14px;
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+      display: flex;
+      align-items: flex-end;
+      padding: .5rem .6rem;
+      font-weight: 500;
+      font-size: .8rem;
+      background-image: linear-gradient(160deg, #6366f1 0%, #111827 70%);
+    }
+    .cover:nth-child(2){ background-image: linear-gradient(160deg, #f97316 0%, #111827 70%); }
+    .cover:nth-child(3){ background-image: linear-gradient(160deg, #0ea5e9 0%, #111827 70%); }
+    .cover:nth-child(4){ background-image: linear-gradient(160deg, #22c55e 0%, #111827 70%); }
+    .cover span{
+      background: rgba(15,23,42,.55);
+      padding: .25rem .5rem;
+      border-radius: 999px;
+      font-size: .7rem;
+    }
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 1.5rem;
+    }
+    @media(max-width: 850px){
+      .two-cols { grid-template-columns: 1fr; }
+      .hero { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="layout" style="padding-bottom:0;">
+      <h1 style="margin-bottom:0;">MyMediaShelf</h1>
+      <nav class="nav-inline">
+        <a href="items.html">Items</a>
+        <a href="tags.html">Tags</a>
+        <a href="lists.html">Lists</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <h1>All your media in one place.</h1>
+      <p>Filme, carti, anime si jocuri — intr-o singura aplicatie web. Creezi tag-uri, liste personalizate si vezi ce ai urmarit deja.</p>
+      <div style="display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.7rem;">
+        <a href="items.html" class="btn btn-primary">Open items</a>
+        <a href="lists.html" class="btn btn-ghost">View lists</a>
+      </div>
+    </section>
+
+    <section class="quick-grid">
+      <div class="quick-card" onclick="location.href='items.html'">
+        <small>Section</small>
+        <h2 style="margin:0;">Items</h2>
+        <p style="margin:.3rem 0 0; color:var(--muted); font-size:.8rem;">Adauga filme, carti, anime, jocuri.</p>
+      </div>
+      <div class="quick-card" onclick="location.href='tags.html'">
+        <small>Section</small>
+        <h2 style="margin:0;">Tags</h2>
+        <p style="margin:.3rem 0 0; color:var(--muted); font-size:.8rem;">Grupeaza-ti continutul pe genuri.</p>
+      </div>
+      <div class="quick-card" onclick="location.href='lists.html'">
+        <small>Section</small>
+        <h2 style="margin:0;">Lists</h2>
+        <p style="margin:.3rem 0 0; color:var(--muted); font-size:.8rem;">„Preferate”, „To Watch”, „2025”.</p>
+      </div>
+    </section>
+
+    <section class="two-cols">
+  <div>
+    <img src="assets/banner.png" alt="App banner" 
+         style="width:100%; border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,.25);">
+  </div>
+
+  <div>
+    <h2 class="section-title">Library snapshot</h2>
+    <div class="card">
+      <p style="margin:0 0 .3rem;">Items: <strong id="stat-items">—</strong></p>
+      <p style="margin:0 0 .3rem;">Tags: <strong id="stat-tags">—</strong></p>
+      <p style="margin:0;">Lists: <strong id="stat-lists">—</strong></p>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <script>
+    Promise.all([
+      fetch('/api/items').then(r=>r.json()).catch(()=>[]),
+      fetch('/api/tags').then(r=>r.json()).catch(()=>[]),
+      fetch('/api/lists').then(r=>r.json()).catch(()=>[]),
+    ]).then(([items, tags, lists]) => {
+      document.getElementById('stat-items').textContent = items.length;
+      document.getElementById('stat-tags').textContent = tags.length;
+      document.getElementById('stat-lists').textContent = lists.length;
+
+      if (items.length) {
+        const top = items.slice(0,4);
+        const container = document.getElementById('covers');
+        container.innerHTML = top.map((it, idx) => `
+          <div class="cover" style="background-image: linear-gradient(160deg, ${['#6366f1','#f97316','#0ea5e9','#22c55e'][idx%4]} 0%, #111827 70%);">
+            <span>${it.title}</span>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

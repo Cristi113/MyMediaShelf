@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Items • MyMediaShelf</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header><a href="index.html">⟵ Home</a></header>
+  <h1>Items</h1>
+
+  <form id="add" class="card">
+    <input name="title" placeholder="Title" required>
+    <select name="type">
+      <option>movie</option><option>book</option><option>game</option><option>anime</option>
+    </select>
+    <input name="year" type="number" placeholder="Year">
+    <select name="status">
+      <option>planned</option><option>watching</option><option>watched</option>
+      <option>reading</option><option>playing</option><option>completed</option>
+    </select>
+    <label><input type="checkbox" name="favorite"> Favorite</label>
+    <input name="rating" type="number" min="1" max="10" placeholder="Rating 1-10">
+    <input name="comment" placeholder="Comment">
+    <button type="submit" class="btn btn-primary">Adauga</button>
+</form>
+
+  <div class="filters card">
+    <input id="q" placeholder="Cauta titlu">
+    <select id="type"><option value="">all types</option><option>movie</option><option>book</option><option>game</option><option>anime</option></select>
+    <select id="status"><option value="">all status</option><option>planned</option><option>watching</option><option>watched</option><option>reading</option><option>playing</option><option>completed</option></select>
+    <label><input type="checkbox" id="favorite"> doar favorite</label>
+  </div>
+
+  <table id="t">
+    <thead><tr><th>#</th><th>Title</th><th>Type</th><th>Year</th><th>Status</th><th>Fav</th><th>Rating</th><th>Comment</th><th>Tags</th><th>Act</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="assets/items.js"></script>
+</body>
+</html>

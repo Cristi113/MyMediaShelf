@@ -1,0 +1,14 @@
+{
+  "name": "mymediashelf",
+  "version": "1.0.0",
+  "description": "Simple CRUD web app: items, tags, lists (HTML/CSS/JS + Express + SQLite)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
